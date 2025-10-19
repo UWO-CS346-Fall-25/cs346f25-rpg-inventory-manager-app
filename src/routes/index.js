@@ -19,10 +19,12 @@ const express = require('express');
 const router = express.Router();
 
 // Import controllers
-// const indexController = require('../controllers/indexController');
+const indexController = require('../controllers/indexController');
 
 // Define routes
-// router.get('/', indexController.getHome);
+router.get('/', indexController.getHome);
+router.get('/characters', indexController.getCharacters);
+router.get('/items', indexController.getItems);
 
 // dummy comment
 

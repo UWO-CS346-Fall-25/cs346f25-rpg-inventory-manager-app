@@ -33,14 +33,15 @@ exports.getHome = async (req, res, next) => {
   }
 };
 
+// Add more controller methods as needed
 /**
- * GET /about
- * Display the about page
+ * GET /characters
+ * Display the characters page
  */
-exports.getAbout = async (req, res, next) => {
+exports.getCharacters = async (req, res, next) => {
   try {
-    res.render('about', {
-      title: 'About',
+    res.render('characters', {
+      title: 'Characters',
       csrfToken: req.csrfToken(),
     });
   } catch (error) {
@@ -48,4 +49,17 @@ exports.getAbout = async (req, res, next) => {
   }
 };
 
-// Add more controller methods as needed
+/**
+ * GET /items
+ * Display the items page
+ */
+exports.getItems = async (req, res, next) => {
+  try {
+    res.render('items', {
+      title: 'Items',
+      csrfToken: req.csrfToken(),
+    });
+  } catch (error) {
+    next(error);
+  }
+};

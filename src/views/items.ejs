@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= title %> - CS346 Project</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <header>
+            <nav>
+            <div class="container">
+                <a href="/" class="logo">CS346 Project</a>
+                <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/characters">Characters</a></li>
+                <li><a href="/items">Items</a></li>
+                <% if (user) { %>
+                    <li><a href="/profile">Profile</a></li>
+                    <li>
+                    <form action="/users/logout" method="POST" style="display: inline;">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn-link">Logout</button>
+                    </form>
+                    </li>
+                <% } else { %>
+                    <li><a href="/users/login">Login</a></li>
+                    <li><a href="/users/register">Register</a></li>
+                <% } %>
+                </ul>
+            </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <h1>Items</h1>
+        </main>
+        <p>
+            Placeholder text -- the user will be able to view all available premade items here.
+        </p>
+        <p>
+            If the user is registered, they will be able to view and create their own custom items.
+        </p>
+
+        <footer>
+            <div class="container">
+            <p>&copy; 2024 CS346 Project. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="/js/main.js"></script>
+    </body>
+</html>
